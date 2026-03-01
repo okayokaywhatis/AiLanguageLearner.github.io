@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Mentor - Your Personal Language Teacher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="header">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>AI Language Mentor</span>
+                </div>
+                <div class="nav-menu">
+                    <button class="nav-btn active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-btn" data-page="conversation">
+                        <i class="fas fa-comments"></i>
+                        <span>Practice</span>
+                    </button>
+                    <button class="nav-btn" data-page="vocabulary">
+                        <i class="fas fa-book"></i>
+                        <span>Vocabulary</span>
+                    </button>
+                    <button class="nav-btn" data-page="grammar">
+                        <i class="fas fa-spell-check"></i>
+                        <span>Grammar</span>
+                    </button>
+                    <button class="nav-btn" data-page="exercises">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>Exercises</span>
+                    </button>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-level">Level 5</span>
+                        <div class="streak-indicator">
+                            <i class="fas fa-fire"></i>
+                            <span>7 days</span>
+                        </div>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <div class="dashboard-header">
+                    <h1>Welcome back, Learner!</h1>
+                    <p>Ready to continue your language journey?</p>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>7 Day Streak</h3>
+                            <p>Keep it going!</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,250 Points</h3>
+                            <p>250 to next level</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>85% Fluency</h3>
+                            <p>+5% this week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>142 Words</h3>
+                            <p>Learned this month</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="progress-section">
+                    <h2>Your Progress</h2>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Quick Start</h2>
+                    <div class="action-grid">
+                        <button class="action-card" onclick="navigateToPage('conversation')">
+                            <i class="fas fa-comments"></i>
+                            <h3>Start Conversation</h3>
+                            <p>Practice with AI mentor</p>
+                        </button>
+                        <button class="action-card" onclick="navigateToPage('vocabulary')">
+                            <i class="fas fa-brain"></i>
+                            <h3>Vocabulary Quiz</h3>
+                            <p>Test your knowledge</p>
+                        </button>
+                        <button class="action-card" onclick="navigateToPage('exercises')">
+                            <i class="fas fa-gamepad"></i>
+                            <h3>Play & Learn</h3>
+                            <p>Interactive exercises</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Completed Travel Conversation</h4>
+                                <p>Earned 50 points • 2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon vocabulary">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Learned 15 new words</h4>
+                                <p>Vocabulary Booster • 5 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon grammar">
+                                <i class="fas fa-spell-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Grammar Lesson: Past Tense</h4>
+                                <p>Score: 90% • Yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conversation Practice Page -->
+            <section id="conversation" class="page">
+                <div class="conversation-header">
+                    <h1>Conversation Practice</h1>
+                    <div class="scenario-selector">
+                        <label>Choose Scenario:</label>
+                        <select id="scenarioSelect">
+                            <option value="travel">Travel & Tourism</option>
+                            <option value="business">Business Meeting</option>
+                            <option value="casual">Casual Chat</option>
+                            <option value="restaurant">Restaurant Ordering</option>
+                            <option value="emergency">Emergency Situations</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="conversation-container">
+                    <div class="chat-area">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI language mentor. Let's practice your <span class="language-target">Spanish</span> skills. How can I help you today?</p>
+                                    <div class="message-time">AI Mentor • Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="input-controls">
+                                <button class="voice-btn" id="voiceBtn">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <textarea 
+                                    id="messageInput" 
+                                    placeholder="Type your message in Spanish..."
+                                    rows="1"
+                                ></textarea>
+                                <button class="send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="input-suggestions">
+                                <span class="suggestion-chip">Hola, ¿cómo estás?</span>
+                                <span class="suggestion-chip">Me gustaría ordenar...</span>
+                                <span class="suggestion-chip">¿Dónde está...?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="conversation-sidebar">
+                        <div class="feedback-panel">
+                            <h3>Real-time Feedback</h3>
+                            <div id="feedbackContent" class="feedback-content">
+                                <p>Start typing to receive instant feedback on your grammar and vocabulary!</p>
+                            </div>
+                        </div>
+
+                        <div class="corrections-panel">
+                            <h3>Recent Corrections</h3>
+                            <div id="correctionsList" class="corrections-list">
+                                <p class="no-corrections">No corrections yet. Keep practicing!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vocabulary Builder Page -->
+            <section id="vocabulary" class="page">
+                <div class="vocabulary-header">
+                    <h1>Vocabulary Booster</h1>
+                    <div class="vocabulary-stats">
+                        <div class="stat">
+                            <span class="stat-number">247</span>
+                            <span class="stat-label">Words Learned</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">89%</span>
+                            <span class="stat-label">Retention Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocabulary-container">
+                    <div class="vocabulary-tabs">
+                        <button class="tab-btn active" data-tab="flashcards">Flashcards</button>
+                        <button class="tab-btn" data-tab="quiz">Quiz Mode</button>
+                        <button class="tab-btn" data-tab="wordlist">Word List</button>
+                    </div>
+
+                    <!-- Flashcards Tab -->
+                    <div id="flashcards" class="tab-content active">
+                        <div class="flashcard-container">
+                            <div class="flashcard" id="flashcard">
+                                <div class="flashcard-front">
+                                    <div class="word-main">Hola</div>
+                                    <div class="word-phonetic">[OH-lah]</div>
+                                    <div class="flip-hint">Click to flip</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="word-translation">Hello</div>
+                                    <div class="word-example">¡Hola! ¿Cómo estás?</div>
+                                    <div class="word-example-eng">Hello! How are you?</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flashcard-controls">
+                            <button class="control-btn difficulty-btn hard" data-difficulty="hard">
+                                <i class="fas fa-times"></i> Hard
+                            </button>
+                            <button class="control-btn difficulty-btn medium" data-difficulty="medium">
+                                <i class="fas fa-minus"></i> Medium
+                            </button>
+                            <button class="control-btn difficulty-btn easy" data-difficulty="easy">
+                                <i class="fas fa-check"></i> Easy
+                            </button>
+                        </div>
+
+                        <div class="flashcard-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <span class="progress-text">13 of 20 cards</span>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Tab -->
+                    <div id="quiz" class="tab-content">
+                        <div class="quiz-container">
+                            <div class="quiz-question">
+                                <h3>What does "Buenos días" mean?</h3>
+                            </div>
+                            <div class="quiz-options">
+                                <button class="quiz-option">Good night</button>
+                                <button class="quiz-option">Good morning</button>
+                                <button class="quiz-option">Good afternoon</button>
+                                <button class="quiz-option">Goodbye</button>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-progress">
+                            <span class="question-counter">Question 3 of 10</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word List Tab -->
+                    <div id="wordlist" class="tab-content">
+                        <div class="word-list-controls">
+                            <input type="text" class="search-input" placeholder="Search words...">
+                            <select class="filter-select">
+                                <option value="all">All Words</option>
+                                <option value="new">New</option>
+                                <option value="learning">Learning</option>
+                                <option value="mastered">Mastered</option>
+                            </select>
+                        </div>
+                        
+                        <div class="word-list">
+                            <div class="word-item mastered">
+                                <div class="word-info">
+                                    <span class="word-text">Hola</span>
+                                    <span class="word-translation">Hello</span>
+                                </div>
+                                <div class="word-status">
+                                    <i class="fas fa-star"></i>
+                                    <span>Mastered</span>
+                                </div>
+                            </div>
+                            <div class="word-item learning">
+                                <div class="word-info">
+                                    <span class="word-text">Gracias</span>
+                                    <span class="word-translation">Thank you</span>
+                                </div>
+                                <div class="word-status">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Learning</span>
+                                </div>
+                            </div>
+                            <div class="word-item new">
+                                <div class="word-info">
+                                    <span class="word-text">Por favor</span>
+                                    <span class="word-translation">Please</span>
+                                </div>
+                                <div class="word-status">
+                                    <i class="fas fa-plus"></i>
+                                    <span>New</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grammar Coach Page -->
+            <section id="grammar" class="page">
+                <div class="grammar-header">
+                    <h1>Grammar Coach</h1>
+                    <p>Master grammar rules with interactive lessons and real-time corrections</p>
+                </div>
+
+                <div class="grammar-container">
+                    <div class="grammar-lessons">
+                        <h2>Grammar Lessons</h2>
+                        <div class="lesson-grid">
+                            <div class="lesson-card completed">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3>Present Tense</h3>
+                                <p>Regular verbs conjugation</p>
+                                <div class="lesson-progress">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="lesson-card in-progress">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <h3>Past Tense</h3>
+                                <p>Preterite vs Imperfect</p>
+                                <div class="lesson-progress">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="lesson-card locked">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <h3>Future Tense</h3>
+                                <p>Simple future structure</p>
+                                <div class="lesson-progress">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="lesson-card locked">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <h3>Subjunctive Mood</h3>
+                                    <p>Expressing wishes and doubts</p>
+                                <div class="lesson-progress">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grammar-practice">
+                        <h2>Practice Area</h2>
+                        <div class="practice-container">
+                            <div class="practice-prompt">
+                                <h3>Correct the sentence:</h3>
+                                <div class="sentence-practice">
+                                    <span class="incorrect">Yo <span class="error-highlight">hablo</span> español ayer.</span>
+                                </div>
+                            </div>
+                            
+                            <div class="practice-input">
+                                <textarea placeholder="Type the corrected sentence here..." rows="2"></textarea>
+                                <button class="check-btn">Check Answer</button>
+                            </div>
+                            
+                            <div class="practice-feedback">
+                                <div class="feedback-message incorrect">
+                                    <i class="fas fa-times-circle"></i>
+                                    <span>Not quite! Remember to use past tense for yesterday's actions.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Exercises Page -->
+            <section id="exercises" class="page">
+                <div class="exercises-header">
+                    <h1>Interactive Exercises</h1>
+                    <p>Learn through play with engaging activities</p>
+                </div>
+
+                <div class="exercises-container">
+                    <div class="exercise-tabs">
+                        <button class="tab-btn active" data-tab="unscramble">Sentence Unscrambler</button>
+                        <button class="tab-btn" data-tab="story">Story Builder</button>
+                        <button class="tab-btn" data-tab="challenges">Daily Challenges</button>
+                    </div>
+
+                    <!-- Sentence Unscrambler Tab -->
+                    <div id="unscramble" class="tab-content active">
+                        <div class="unscramble-container">
+                            <div class="unscramble-prompt">
+                                <h3>Unscramble the sentence:</h3>
+                                <div class="target-sentence">I am learning Spanish</div>
+                            </div>
+                            
+                            <div class="word-bank">
+                                <div class="word-tile" draggable="true">aprendiendo</div>
+                                <div class="word-tile" draggable="true">estoy</div>
+                                <div class="word-tile" draggable="true">español</div>
+                                <div class="word-tile" draggable="true">Yo</div>
+                            </div>
+                            
+                            <div class="answer-area">
+                                <div class="drop-zone" data-position="1"></div>
+                                <div class="drop-zone" data-position="2"></div>
+                                <div class="drop-zone" data-position="3"></div>
+                                <div class="drop-zone" data-position="4"></div>
+                            </div>
+                            
+                            <div class="unscramble-controls">
+                                <button class="control-btn reset-btn">Reset</button>
+                                <button class="control-btn check-btn">Check Answer</button>
+                                <button class="control-btn hint-btn">Get Hint</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story Builder Tab -->
+                    <div id="story" class="tab-content">
+                        <div class="story-container">
+                            <div class="story-prompt">
+                                <h3>Let's write a story together!</h3>
+                                <p>Your AI mentor will help you create a story in Spanish. Start with a sentence...</p>
+                            </div>
+                            
+                            <div class="story-area">
+                                <div class="story-content" id="storyContent">
+                                    <div class="story-sentence ai-sentence">
+                                        <span class="sentence-author">AI:</span>
+                                        <span class="sentence-text">Había una vez un estudiante que quería aprender español...</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="story-input">
+                                    <textarea placeholder="Continue the story in Spanish..." rows="3"></textarea>
+                                    <button class="add-sentence-btn">Add Sentence</button>
+                                </div>
+                            </div>
+                            
+                            <div class="story-feedback">
+                                <div class="feedback-message">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Great start! Try using descriptive words to make your story more engaging.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Challenges Tab -->
+                    <div id="challenges" class="tab-content">
+                        <div class="challenges-container">
+                            <div class="challenge-header">
+                                <h3>Today's Challenges</h3>
+                                <div class="challenge-timer">
+                                    <i class="fas fa-clock"></i>
+                                    <span>23:45:12 remaining</span>
+                                </div>
+                            </div>
+                            
+                            <div class="challenge-list">
+                                <div class="challenge-card completed">
+                                    <div class="challenge-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="challenge-info">
+                                        <h4>5-Minute Conversation</h4>
+                                        <p>Hold a 5-minute conversation in Spanish</p>
+                                        <div class="challenge-reward">
+                                            <i class="fas fa-coins"></i>
+                                            <span>+50 points</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="challenge-card in-progress">
+                                    <div class="challenge-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="challenge-info">
+                                        <h4>Vocabulary Master</h4>
+                                        <p>Learn 10 new words today</p>
+                                        <div class="challenge-progress">
+                                            <span>7/10 completed</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 70%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="challenge-reward">
+                                            <i class="fas fa-coins"></i>
+                                            <span>+30 points</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="challenge-card">
+                                    <div class="challenge-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div class="challenge-info">
+                                        <h4>Grammar Champion</h4>
+                                        <p>Complete 3 grammar exercises with 90%+ accuracy</p>
+                                        <div class="challenge-reward">
+                                            <i class="fas fa-coins"></i>
+                                            <span>+75 points</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Success!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
